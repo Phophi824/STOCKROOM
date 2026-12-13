@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stockroom – Inventory Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar" id="top" hidden>
+  <div><h1>Stockroom</h1><p id="who"></p></div>
+  <div class="right">
+    <label class="chk" id="emWrap" hidden><input id="emToggle" type="checkbox"> Emergency access on</label>
+    <button id="out" type="button">Sign out</button>
+  </div>
+</header>
+
+<main>
+  <section id="login" class="card narrow">
+    <h1>Stockroom</h1>
+    <p class="mute">Staff sign-in. Access is limited to authorised people.</p>
+    <form id="loginForm">
+      <label>Email<input id="lEmail" type="email" autocomplete="username" required></label>
+      <label>Password<input id="lPass" type="password" autocomplete="current-password" required></label>
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+    <p id="lMsg" class="msg err" role="alert"></p>
+    <p class="mute small">Just looking? <button id="demoBtn" type="button" class="link">Try the demo with sample data</button></p>
+  </section>
+
+  <section id="denied" class="card narrow" hidden>
+    <h2>Access not available</h2>
+    <p id="dMsg"></p>
+    <button id="dOut" type="button">Sign out</button>
+  </section>
+
+  <div id="app" hidden>
+    <section class="stats" aria-label="Summary">
+      <div><span id="sCount">0</span>Products</div>
+      <div><span id="sValue">R 0</span>Stock value</div>
+      <div class="warn"><span id="sLow">0</span>Low on stock</div>
+    </section>
+
+    <form id="addForm" class="card" aria-label="Add product">
+      <h2>Add a product</h2>
+      <div class="fields">
+        <label>Name<input id="fName" required></label>
+        <label>SKU<input id="fSku" placeholder="PAP-001"></label>
+        <label>Quantity<input id="fQty" type="number" min="0" value="0" required></label>
+        <label>Reorder at<input id="fMin" type="number" min="0" value="5" required></label>
+        <label>Price (R)<input id="fPrice" type="number" min="0" step="0.01" value="0" required></label>
+      </div>
+      <button class="primary" type="submit">Add product</button>
+      <p id="pMsg" class="msg" role="status"></p>
+    </form>
+
+    <section class="card">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search by name or SKU" aria-label="Search products">
+        <label class="chk"><input id="lowOnly" type="checkbox"> Low stock only</label>
+        <button id="export" type="button">Export CSV</button>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr>
+            <th><button data-sort="name">Product</button></th>
+            <th><button data-sort="sku">SKU</button></th>
+            <th class="n"><button data-sort="qty">In stock</button></th>
+            <th class="n"><button data-sort="min_qty">Reorder at</button></th>
+            <th class="n"><button data-sort="price">Price</button></th>
+            <th><span class="sr">Actions</span></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="empty" hidden>No products match. Add one above or clear your search.</p>
+    </section>
+
+    <form id="contactForm" class="card" aria-label="Add contact">
+      <h2>Customers and suppliers</h2>
+      <div class="row2">
+        <label>Name<input id="cName" required></label>
+        <label>Email<input id="cEmail" type="email" required></label>
+        <label>Type<select id="cType"><option value="customer">Customer</option><option value="supplier">Supplier</option></select></label>
+      </div>
+      <button class="primary" type="submit">Add contact</button>
+      <p id="cMsg" class="msg" role="status"></p>
+      <div class="scroll"><table><tbody id="contactRows"></tbody></table></div>
+    </form>
+
+    <section class="card">
+      <h2>Send a report</h2>
+      <p class="mute">Customers get a stock report. Suppliers get a reorder request listing low-stock items. The managers are copied on the same email.</p>
+      <label>Send to<select id="sendTo"></select></label>
+      <div class="btns">
+        <button id="btnPdf" type="button">Download PDF only</button>
+        <button id="btnSend" class="primary" type="button">Save to cloud and email</button>
+      </div>
+      <p id="sMsg" class="msg" role="status"></p>
+    </section>
+
+    <form id="driverForm" class="card" aria-label="Add driver">
+      <h2>Drivers and vehicles</h2>
+      <div class="row2">
+        <label>Name<input id="dName" required></label>
+        <label>Phone<input id="dPhone"></label>
+        <label>Vehicle<input id="dVeh" placeholder="Truck, plate number"></label>
+      </div>
+      <button class="primary" type="submit">Add driver</button>
+      <p id="drvMsg" class="msg" role="status"></p>
+      <div class="scroll"><table><tbody id="driverRows"></tbody></table></div>
+    </form>
+
+    <form id="shipForm" class="card" aria-label="Add shipment">
+      <h2>New shipment</h2>
+      <div class="fields">
+        <label>Reference<input id="shRef" placeholder="SH-1001" required></label>
+        <label>Customer<select id="shCust"></select></label>
+        <label>From<input id="shFrom" required></label>
+        <label>To<input id="shTo" required></label>
+        <label>Driver<select id="shDriver"></select></label>
+      </div>
+      <button class="primary" type="submit">Book shipment</button>
+      <p id="shMsg" class="msg" role="status"></p>
+    </form>
+
+    <section class="card">
+      <h2>Shipments</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Ref</th><th>Customer</th><th>Route</th><th>Driver</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead>
+          <tbody id="shipRows"></tbody>
+        </table>
+      </div>
+      <p id="shEmpty" class="mute" hidden>No shipments yet.</p>
+      <div id="histBox"></div>
+    </section>
+
+    <section class="card" id="reportsCard">
+      <h2>Saved reports</h2>
+      <div class="scroll"><table><tbody id="reportRows"></tbody></table></div>
+      <p id="rEmpty" class="mute" hidden>No saved reports yet.</p>
+      <p id="rMsg" class="msg" role="status"></p>
+    </section>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

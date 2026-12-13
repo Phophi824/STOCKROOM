@@ -4,6 +4,10 @@ An inventory and shipment tracker for small shops, offices and logistics busines
 
 
 **Live demo:**  https://phophi824.github.io/STOCKROOM/ (click **Try the demo with sample data**)
+
+## 
+screenshot 
+
 ![Stockroom screenshot](docs/screenshot.png)
 
 ## Features

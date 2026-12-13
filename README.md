@@ -7,8 +7,15 @@ An inventory and shipment tracker for small shops, offices and logistics busines
 
 ## 
 screenshot 
+<img width="1920" height="967" alt="Screenshot 2026-12-13 144342" src="https://github.com/user-attachments/assets/e822c4b1-904c-4d53-b825-48ec9f12d8a9" />
 
-![Stockroom screenshot](docs/screenshot.png)
+<img width="1920" height="972" alt="Screenshot 2026-12-13 144758" src="https://github.com/user-attachments/assets/47b5d610-13bb-4745-89e6-1389c3649970" />
+
+<img width="1920" height="972" alt="Screenshot 2026-12-13 144859" src="https://github.com/user-attachments/assets/f009ffa2-d1c1-4c16-a61a-8be1450543fb" />
+
+<img width="1920" height="966" alt="stockroom1" src="https://github.com/user-attachments/assets/2d62db20-88f6-4cfb-bd00-1b1909b56eab" />
+
+
 
 ## Features
 - Staff sign-in with role-based access (Supabase Auth)

@@ -4,7 +4,7 @@ An inventory and shipment tracker for small shops, offices and logistics busines
 
 ![Stockroom screenshot](docs/screenshot.png)
 
-**Live demo:** https://phophi824.github.io/stockroom (click **Try the demo with sample data**)
+**Live demo:**  https://phophi824.github.io/STOCKROOM/ (click **Try the demo with sample data**)
 
 ## Features
 - Staff sign-in with role-based access (Supabase Auth)

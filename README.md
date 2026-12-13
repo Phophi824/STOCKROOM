@@ -2,9 +2,9 @@
 
 An inventory and shipment tracker for small shops, offices and logistics businesses. Track stock, get warned when items run low, book shipments, and send PDF reports to customers and suppliers with managers copied on the same email.
 
-![Stockroom screenshot](docs/screenshot.png)
 
 **Live demo:**  https://phophi824.github.io/STOCKROOM/ (click **Try the demo with sample data**)
+![Stockroom screenshot](docs/screenshot.png)
 
 ## Features
 - Staff sign-in with role-based access (Supabase Auth)
